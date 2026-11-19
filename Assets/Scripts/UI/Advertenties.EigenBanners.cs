@@ -41,7 +41,7 @@ namespace WaterSim.UI
 #elif UNITY_IOS
                 Application.OpenURL("https://apps.apple.com/app/id" + AppleId);
 #else
-                Application.OpenURL("https://conceptcraft.nl/apps/");
+                Application.OpenURL("https://conceptcraft.nl/?ref=app_watersim");   // /apps/ stuurt sinds nov 2026 door naar /privacy
 #endif
             }
         }

@@ -191,7 +191,7 @@ namespace WaterSim.UI
             ["menu.wissen"] = ("Voortgang wissen", "Clear progress"),
             ["menu.privacy"] = ("Privacykeuzes (advertenties)", "Privacy choices (ads)"),
             ["menu.privacystatement"] = ("Privacystatement", "Privacy statement"),
-            ["menu.privacystatement.url"] = ("https://conceptcraft.nl/apps/", "https://conceptcraft.nl/en/"),   // statement onderaan de pagina
+            ["menu.privacystatement.url"] = ("https://conceptcraft.nl/privacy?lang=nl", "https://conceptcraft.nl/privacy"),   // eigen privacypagina (sinds nov 2026)
             ["menu.wissen.vraag"] = ("Alle voortgang en instellingen wissen (behalve de taal)? Dit kan niet ongedaan worden.", "Clear all progress and settings (except the language)? This cannot be undone."),
             ["menu.ja"] = ("Wissen", "Clear"),
             ["menu.nee"] = ("Annuleren", "Cancel"),
