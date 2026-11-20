@@ -165,11 +165,11 @@ namespace WaterSim.UI
         {
             get
             {
-#if UNITY_ANDROID || UNITY_IOS
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
                 try { return ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required; }
                 catch (Exception) { return false; }
 #else
-                return Nep;                                       // in de editor de knop laten zien, om de opmaak te testen
+                return true;                                      // in de editor de knop laten zien, om de opmaak te testen
 #endif
             }
         }
@@ -177,7 +177,7 @@ namespace WaterSim.UI
         /// <summary>Toont Google's venster met privacykeuzes voor advertenties.</summary>
         public static void ToonPrivacyKeuzes()
         {
-#if UNITY_ANDROID || UNITY_IOS
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR            // in de editor heeft Google alleen een placeholder zonder venster
             ConsentForm.ShowPrivacyOptionsForm(fout =>
             {
                 var ik = Instance;
