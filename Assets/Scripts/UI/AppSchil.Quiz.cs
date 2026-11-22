@@ -103,6 +103,7 @@ namespace WaterSim.UI
                 if (laatste && QuizLevel == 2) { quizTekenen = true; NieuweTekenopdracht(); }
                 else NieuweVraag();
                 Bouw();
+                if (laatste && QuizLevel != 2 && quizAantalGoed >= quizVolgorde.Length) Beoordelingsvraag.NaGoedeRonde();
             }
             if (laatste) NaLaatsteVraag(Verder); else Verder();
         }
@@ -378,6 +379,7 @@ namespace WaterSim.UI
             PlayerPrefs.SetInt(StreakSleutel, quizStreak.Beste);
             PlayerPrefs.SetInt(StreakSleutel + ".nu", quizStreak.Huidig);
             Bouw();
+            if (tekenGelukt) Beoordelingsvraag.NaGoedeRonde();
         }
     }
 }

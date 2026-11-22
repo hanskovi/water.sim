@@ -3,6 +3,8 @@
     "rootNamespace": "WaterSim",
     "references": [
         "WaterSim.Sim",
+        "Google.Play.Common",
+        "Google.Play.Review",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
