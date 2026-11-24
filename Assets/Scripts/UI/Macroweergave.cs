@@ -644,8 +644,9 @@ namespace WaterSim.UI
             float t = Time.time;
             if (deel >= 0)
             {
-                if (deel == 0) { Land = r; TekenLand(vh, r, t); Plaats(lTitelLand, new Vector2(r.xMin + 10f, r.yMax - 12f), r, 0f); }
-                else { Zee = r; TekenZee(vh, r, t); Plaats(lTitelZee, new Vector2(r.xMin + 10f, r.yMax - 12f), r, 0f); }
+                // de titel staat hier vast linksboven (ingesteld bij het bouwen in AppSchil)
+                if (deel == 0) { Land = r; TekenLand(vh, r, t); }
+                else { Zee = r; TekenZee(vh, r, t); }
                 if (rand) RondeRand(vh, r);
                 return;
             }
@@ -654,8 +655,26 @@ namespace WaterSim.UI
             Zee = new Rect(r.xMin, r.yMin, r.width, h);
             TekenLand(vh, Land, t);
             TekenZee(vh, Zee, t);
-            Plaats(lTitelLand, new Vector2(Land.xMin + 10f, Land.yMax - 12f), r, 0f);
-            Plaats(lTitelZee, new Vector2(Zee.xMin + 10f, Zee.yMax - 12f), r, 0f);
+            Bewaar(0, new Vector2(Land.xMin + 10f, Land.yMax - 12f), 0f);
+            Bewaar(1, new Vector2(Zee.xMin + 10f, Zee.yMax - 12f), 0f);
+        }
+
+        // Labels: de positie wordt tijdens het tekenen onthouden en pas in LateUpdate op de RectTransform gezet.
+        // Een RectTransform aanpassen midden in de canvas-rebuild (OnPopulateMesh) werkt niet betrouwbaar.
+        readonly Vector2[] labelPos = new Vector2[4];       // 0 titel land, 1 titel zee, 2 stijging land, 3 stijging zee
+        readonly float[] labelPivot = new float[4];
+        readonly bool[] labelBekend = new bool[4];
+
+        void Bewaar(int i, Vector2 p, float pivotX)
+        {
+            labelPos[i] = p - rectTransform.rect.min;
+            labelPivot[i] = pivotX;
+            labelBekend[i] = true;
+        }
+
+        void LateUpdate()
+        {
+            Plaats(lTitelLand, 0); Plaats(lTitelZee, 1); Plaats(lLand, 2); Plaats(lZee, 3);
         }
 
         // dunne rand langs de afgeronde hoeken van het masker (net binnen de rand, zodat het masker hem niet afsnijdt)
@@ -713,7 +732,7 @@ namespace WaterSim.UI
             Strepen(vh, P, zeeNu);
             // oude zeespiegel als stippellijn
             if (gesmoltenLand > 0f) Stippellijn(vh, P.xMin + 0.55f * P.width, P.xMax, zee0);
-            Plaats(lLand, new Vector2(P.xMax - 10f, zeeNu - 14f), rectTransform.rect, 1f);
+            Bewaar(2, new Vector2(P.xMax - 10f, zeeNu - 14f), 1f);
         }
 
         void TekenZee(VertexHelper vh, Rect P, float t)
@@ -745,7 +764,7 @@ namespace WaterSim.UI
                 // bovenvlak (wit, in perspectief)
                 Vierhoek(vh, new Vector2(mid - half, top), new Vector2(mid + half, top), new Vector2(mid + half - 14f, top + diepte), new Vector2(mid - half + 22f, top + diepte), sneeuw);
             }
-            Plaats(lZee, new Vector2(P.xMax - 10f, zeeY + 14f), rectTransform.rect, 1f);
+            Bewaar(3, new Vector2(P.xMax - 10f, zeeY + 14f), 1f);
         }
 
         // hoogte van de berglijn op x (lineair tussen de punten)
@@ -779,12 +798,13 @@ namespace WaterSim.UI
             for (float x = a; x < b; x += 8f) Tekenhulp.Lijn(vh, new Vector2(x, y), new Vector2(Mathf.Min(x + 4f, b), y), 1.4f, new Color(1f, 1f, 1f, 0.85f));
         }
 
-        static void Plaats(TextMeshProUGUI l, Vector2 p, Rect r, float pivotX)
+        void Plaats(TextMeshProUGUI l, int i)
         {
-            if (l == null) return;
-            l.rectTransform.anchorMin = l.rectTransform.anchorMax = Vector2.zero;
-            l.rectTransform.pivot = new Vector2(pivotX, 0.5f);
-            l.rectTransform.anchoredPosition = p - r.min;
+            if (l == null || !labelBekend[i]) return;
+            var rt = l.rectTransform;
+            rt.anchorMin = rt.anchorMax = Vector2.zero;
+            rt.pivot = new Vector2(labelPivot[i], 0.5f);
+            rt.anchoredPosition = labelPos[i];
         }
 
         static void Blok(VertexHelper vh, float xa, float ya, float xb, float yb, Color k)

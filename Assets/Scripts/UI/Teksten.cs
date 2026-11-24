@@ -255,7 +255,7 @@ namespace WaterSim.UI
                        "Land ice lies on land, sea ice floats. What does sea level do when they melt?"),
             ["pool.na"] = ("Alleen het landijs laat de zeespiegel stijgen: Groenland {0} m, Antarctica {1} m als alles smelt.",
                        "Only the land ice raises sea level: Greenland {0} m, Antarctica {1} m if it all melts."),
-            ["level.5.zie.pool"] = ("Boven ligt ijs op land, onder drijft ijs op zee. Laat ze apart smelten en kijk naar de zeespiegel: de stippellijn is het oude niveau.", "At the top ice lies on land, below ice floats on the sea. Melt them separately and watch sea level: the dotted line is the old level."),
+            ["level.5.zie.pool"] = ("Boven ligt ijs op land, onder drijft ijs op zee. Tik op een plaatje om het te smelten en kijk naar de zeespiegel: de stippellijn is het oude niveau.", "At the top ice lies on land, below ice floats on the sea. Tap a picture to melt it and watch sea level: the dotted line is the old level."),
             ["model.pool"] = ("Model, niet op schaal: hoogtes sterk overdreven. Meer in i › Model.",
                        "Model, not to scale: heights greatly exaggerated. More in i › Model."),
             ["jaar"] = ("Jaar", "Year"),

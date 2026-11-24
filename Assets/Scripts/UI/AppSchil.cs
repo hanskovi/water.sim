@@ -1081,6 +1081,14 @@ namespace WaterSim.UI
                         p.lZee = Tekst(t, "Stijging zee", "", 13f, donker, TextAlignmentOptions.Right, true);
                     }
                     foreach (var l in new[] { p.lTitelLand, p.lTitelZee, p.lLand, p.lZee }) if (l != null) l.rectTransform.sizeDelta = new Vector2(200f, 18f);
+                    // titel vast linksboven in het plaatje
+                    Hoek((d == 0 ? p.lTitelLand : p.lTitelZee).rectTransform, new Vector2(0f, 1f), new Vector2(10f, -3f), new Vector2(200f, 18f));
+                    // tikken op het plaatje doet hetzelfde als de knop "Smelt landijs" of "Smelt zee-ijs"
+                    Knop(masker, () =>
+                    {
+                        if (d == 0) { if (gesmoltenLand < 1f) smeltLand = true; }
+                        else if (gesmoltenZee < 1f) smeltZee = true;
+                    });
                     return p;
                 }
                 poolW = Deel(0);
