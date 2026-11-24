@@ -10,8 +10,9 @@ icoon = Image.open(os.path.join(HIER, "../../../Assets/Icoon/icoon_1024.png")).c
 def schermen(taal):
     """De twee telefoons in de header: vliegen door ijs (1) en het meertje (3), in de taal van de header als die er is."""
     m = os.path.join(HIER, "schermen" if taal == "nl" else "schermen_" + taal)
-    if not os.path.exists(os.path.join(m, "scherm_1.png")): m = os.path.join(HIER, "schermen")
-    return os.path.join(m, "scherm_1.png"), os.path.join(m, "scherm_3.png")
+    naam = (lambda k: f"scherm_{k}.png") if taal == "nl" else (lambda k: f"scherm_{taal}_{k}.png")   # bv. scherm_en_1.png
+    if not os.path.exists(os.path.join(m, naam(1))): m, naam = os.path.join(HIER, "schermen"), (lambda k: f"scherm_{k}.png")
+    return os.path.join(m, naam(1)), os.path.join(m, naam(3))
 BLAUW, TEAL, ORANJE = (91, 194, 255), (90, 210, 200), (242, 138, 85)
 LICHT = (185, 220, 245)
 

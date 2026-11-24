@@ -1,7 +1,7 @@
 # Store-screenshots Water.sim: schermen/scherm_N.png (telefoon in kader, doorzichtige achtergrond) → App Store 6,9" en Google Play.
 # Gebruik: python3 maak_screenshots.py   (koppen per taal hieronder aanpassen)
 # Nieuw scherm: python3 prep_scherm.py ../../in/naam_nl.png schermen/scherm_N.png
-# Engelse reeks: zet de app op EN, maak dezelfde schermen, en zet ze in schermen_en/ (dezelfde nummers).
+# Engelse reeks: zet de app op EN, maak dezelfde schermen, en zet ze in schermen_en/ als scherm_en_N.png.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -48,6 +48,11 @@ def achtergrond(W, H, k):
     return bg
 
 
+def scherm_naam(taal, k):
+    """NL: scherm_N.png, andere talen: scherm_<taal>_N.png (bv. scherm_en_1.png)."""
+    return f"scherm_{k}.png" if taal == "nl" else f"scherm_{taal}_{k}.png"
+
+
 def maak(taal, naam, W, H, k, kop, sub, map_schermen):
     im = achtergrond(W, H, k); d = ImageDraw.Draw(im)
     fk = ImageFont.truetype(FM, int(W * 0.072)); fs = ImageFont.truetype(FR, int(W * 0.04))
@@ -55,7 +60,7 @@ def maak(taal, naam, W, H, k, kop, sub, map_schermen):
     while d.textlength(sub, font=fs) > W * 0.92: fs = ImageFont.truetype(FR, fs.size - 2)
     y0 = int(H * 0.055); d.text((W / 2, y0), kop, font=fk, fill=(255, 255, 255), anchor="mt")
     d.text((W / 2, y0 + fk.size * 1.25), sub, font=fs, fill=kleuren(k)[3], anchor="mt")
-    tel = Image.open(os.path.join(map_schermen, f"scherm_{k}.png")).convert("RGBA")
+    tel = Image.open(os.path.join(map_schermen, scherm_naam(taal, k))).convert("RGBA")
     top = y0 + fk.size * 1.25 + fs.size * 1.6; s = min((H - top - H * 0.03) / tel.height, W * 0.86 / tel.width)
     tel = tel.resize((int(tel.width * s), int(tel.height * s)), Image.LANCZOS)
     x = (W - tel.width) // 2; y = int(top)
@@ -83,6 +88,6 @@ if __name__ == "__main__":
         if not os.path.isdir(schermen): print(f"{taal}: geen map {os.path.basename(schermen)}, overgeslagen"); continue
         for naam, (W, H) in FORMATEN.items():
             for k, (kop, sub) in enumerate(lijst, 1):
-                if os.path.exists(os.path.join(schermen, f"scherm_{k}.png")): maak(taal, naam, W, H, k, kop, sub, schermen)
+                if os.path.exists(os.path.join(schermen, scherm_naam(taal, k))): maak(taal, naam, W, H, k, kop, sub, schermen)
             reeks(taal, naam, W, H)
     print("klaar")

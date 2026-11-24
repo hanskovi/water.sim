@@ -69,7 +69,7 @@ def titel(im, x, y, schaal, t, midden=False, met_sub=True):
 
 def schermen(taal):
     m = os.path.join(HIER, "schermen" if taal == "nl" else "schermen_" + taal)
-    return [os.path.join(m, f"scherm_{k}.png") for k in (3, 1, 5)]      # meertje, ijskristal, H-brug
+    return [os.path.join(m, f"scherm_{k}.png" if taal == "nl" else f"scherm_{taal}_{k}.png") for k in (3, 1, 5)]      # meertje, ijskristal, H-brug
 
 
 os.makedirs(os.path.join(HIER, "header"), exist_ok=True)
