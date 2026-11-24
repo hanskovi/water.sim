@@ -1,6 +1,11 @@
 # Water.sim: Google Play In-app Review wordt vanuit C# (Beoordelingsvraag.cs) via JNI aangeroepen, dus R8 moet deze klassen houden.
 # Overgenomen uit Assets/GooglePlayPlugins/Core/Proguard/common.txt en Review/Proguard/review.txt. Ingeladen via mainTemplate.gradle.
 
+# Google Mobile Ads-plugin 11.x bevat ook "nextgen"-wrappers voor de nieuwe Ads SDK (com.google.android.libraries.ads.mobile.sdk),
+# die niet wordt meegeleverd. Water.sim gebruikt de gewone API (GoogleMobileAds.Api), dus die klassen worden nooit geladen.
+# Sinds Unity 6000.3.29 (Gradle 9) stopt R8 anders met "Missing class". Voorgesteld door Gradle in missing_rules.txt.
+-dontwarn com.google.android.libraries.ads.mobile.sdk.**
+
 # Copyright 2018 Google LLC
 #
 # The Google Play Core Library is licensed to you under the Play Core Software
