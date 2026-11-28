@@ -37,3 +37,9 @@ middelbare school. Broertje van C.chem (zelfde stijl, zelfde Unity-versie 6000.3
 
 De simulatiecode compileert los, met Unity's eigen compiler. Zie de commando's in
 `.claude/commands/compileer.md`.
+
+
+## Versienummers (centraal schema)
+Versienummers App Store en Play Store zijn gelijk. Het overzicht van alle apps staat in
+`../ConceptCraft_marketing/app_versies.md` (versie + build per app). Het nieuwe versienummer wordt vóór de build
+met de gebruiker afgesproken; werk na elke build met een nieuw versienummer de tabel en het wijzigingslog daar bij.
